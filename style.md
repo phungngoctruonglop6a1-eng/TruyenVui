@@ -41,7 +41,7 @@ Các token dùng chung nằm trong `src/index.css`. Tái sử dụng chúng thay
 ## Bố cục và hình khối
 
 - Trang desktop dùng vùng nội dung căn giữa, chiều rộng tối đa khoảng `1280px`; giữ lề trang linh hoạt.
-- Dùng lưới rõ ràng: nội dung chính kết hợp sidebar khi phù hợp; trên mobile chuyển về một cột.
+- Dùng lưới rõ ràng: nội dung chính kết hợp sidebar khi phù hợp; thu số cột khi vùng nội dung hẹp và chuyển về một cột trên mobile.
 - Tạo nhịp thở bằng khoảng cách nhất quán: khoảng `8px` cho chi tiết nhỏ, `16–24px` cho nhóm nội dung, `40–72px` giữa các khu vực.
 - Thẻ và nút có góc bo mềm khoảng `8–14px`; pill dành cho bộ lọc và nhãn ngắn.
 - Nền trang nên là trắng ngà/kem; ưu tiên bề mặt phẳng, đường viền mảnh và bóng đổ nhẹ.
@@ -51,7 +51,7 @@ Các token dùng chung nằm trong `src/index.css`. Tái sử dụng chúng thay
 
 - **Header:** logo dễ nhận diện, điều hướng ngắn, tìm kiếm dễ thấy; ưu tiên thu gọn hợp lý trên màn hình nhỏ.
 - **Hero:** một thông điệp chính, mô tả ngắn và một hành động nổi bật; minh họa có thể mang chất bìa truyện hoặc panel comic.
-- **Danh sách truyện:** bìa có tỷ lệ và chiều cao thống nhất, tên truyện nổi bật, tác giả/thể loại là thông tin phụ. Nhãn và điểm đánh giá đặt nhất quán.
+- **Danh sách truyện:** bìa comic là ảnh dọc tỷ lệ `2:3`; giữ trọn bìa, không kéo giãn hoặc phóng kín một thẻ lớn. Dùng thumbnail nhỏ (khoảng `82px` rộng trên desktop), đặt cạnh tên truyện và thông tin phụ trong một thẻ ngang. Tác giả/thể loại là thông tin phụ; nhãn, điểm đánh giá và nút lưu không che tiêu đề in trên bìa.
 - **Bộ lọc:** dạng chip; trạng thái chọn phải khác biệt rõ, dùng nền mực đậm và chữ sáng.
 - **Nút chính:** nền `--ink`, chữ sáng; nút phụ dùng `--mint` hoặc nền trong suốt có viền.
 - **Trạng thái tương tác:** hover nhẹ, chuyển động ngắn; trạng thái focus bàn phím luôn rõ ràng. Không chỉ dựa vào màu để truyền đạt trạng thái.
@@ -60,7 +60,7 @@ Các token dùng chung nằm trong `src/index.css`. Tái sử dụng chúng thay
 ## Responsive và khả năng truy cập
 
 - Thiết kế từ desktop đến mobile; thử tối thiểu ở các mốc `1050px`, `760px`, `520px` và chiều rộng `320px`.
-- Ở mobile, ưu tiên tiêu đề, tìm kiếm và hành động chính; lưới truyện chuyển hai cột hoặc một cột tùy không gian.
+- Ở mobile, ưu tiên tiêu đề, tìm kiếm và hành động chính; thẻ truyện giữ bìa thumbnail dọc cạnh thông tin, lưới chuyển một cột trên màn hình hẹp.
 - Dùng phần tử HTML đúng ngữ nghĩa, nhãn cho input, tên truy cập được cho nút chỉ có icon và trạng thái `:focus-visible`.
 - Duy trì tương phản chữ dễ đọc trên nền sáng. Tôn trọng `prefers-reduced-motion`.
 - Văn bản mặc định bằng tiếng Việt; đặt `lang="vi"` cho tài liệu HTML.

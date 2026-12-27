@@ -11,6 +11,7 @@ const comics = [
     update: '12 phút trước',
     rating: '9.8',
     art: 'starlight',
+    cover: '/BiaTruyen/6.png',
     badge: 'Đang hot',
   },
   {
@@ -22,6 +23,7 @@ const comics = [
     update: '1 giờ trước',
     rating: '9.6',
     art: 'memory',
+    cover: '/BiaTruyen/1.png',
   },
   {
     id: 'duong-den-mat-trang',
@@ -32,6 +34,7 @@ const comics = [
     update: '3 giờ trước',
     rating: '9.5',
     art: 'moon',
+    cover: '/BiaTruyen/2.png',
     badge: 'Mới cập nhật',
   },
   {
@@ -43,6 +46,7 @@ const comics = [
     update: '5 giờ trước',
     rating: '9.4',
     art: 'cloud',
+    cover: '/BiaTruyen/3.png',
   },
   {
     id: 'vu-dieu-mua-ha',
@@ -53,6 +57,7 @@ const comics = [
     update: 'Hôm qua',
     rating: '9.3',
     art: 'summer',
+    cover: '/BiaTruyen/4.png',
   },
   {
     id: 'meo-den-van-phong',
@@ -63,15 +68,16 @@ const comics = [
     update: 'Hôm qua',
     rating: '9.2',
     art: 'cat',
+    cover: '/BiaTruyen/5.png',
   },
 ]
 
 const categories = ['Tất cả', 'Lãng mạn', 'Phiêu lưu', 'Đời thường', 'Hài hước']
 
 const rankings = [
-  { title: 'Mùa Sao Rơi', author: 'An Nhiên', art: 'starlight', score: '128.4K' },
-  { title: 'Thành Phố Mộng Mơ', author: 'Linh Miêu', art: 'dream', score: '96.2K' },
-  { title: 'Đường Đến Mặt Trăng', author: 'Hạ Lam', art: 'moon', score: '84.7K' },
+  { comic: comics[0], score: '128.4K' },
+  { comic: comics[1], score: '96.2K' },
+  { comic: comics[2], score: '84.7K' },
 ]
 
 function Icon({ name, size = 20 }) {
@@ -105,15 +111,23 @@ function Icon({ name, size = 20 }) {
   return null
 }
 
-function CoverArt({ art, className = '' }) {
+function CoverArt({ art, cover, className = '' }) {
+  const artClass = cover ? 'cover-art--image' : `cover-art--${art}`
+
   return (
-    <div className={`cover-art cover-art--${art} ${className}`} aria-hidden="true">
-      <span className="cover-art__sun" />
-      <span className="cover-art__orb" />
-      <span className="cover-art__horizon" />
-      <span className="cover-art__character" />
-      <span className="cover-art__spark cover-art__spark--one">✦</span>
-      <span className="cover-art__spark cover-art__spark--two">✧</span>
+    <div className={`cover-art ${artClass} ${className}`} aria-hidden="true">
+      {cover ? (
+        <img src={cover} alt="" loading="lazy" />
+      ) : (
+        <>
+          <span className="cover-art__sun" />
+          <span className="cover-art__orb" />
+          <span className="cover-art__horizon" />
+          <span className="cover-art__character" />
+          <span className="cover-art__spark cover-art__spark--one">✦</span>
+          <span className="cover-art__spark cover-art__spark--two">✧</span>
+        </>
+      )}
     </div>
   )
 }
@@ -122,23 +136,25 @@ function ComicCard({ comic, saved, onToggleSave }) {
   return (
     <article className="comic-card">
       <a className="comic-card__cover-link" href="#truyen-moi" aria-label={`Đọc ${comic.title}`}>
-        <CoverArt art={comic.art} />
-        {comic.badge && <span className="comic-card__badge">{comic.badge}</span>}
-        <span className="comic-card__rating">★ {comic.rating}</span>
+        <CoverArt art={comic.art} cover={comic.cover} />
       </a>
-      <button
-        className={`bookmark-button${saved ? ' is-saved' : ''}`}
-        type="button"
-        onClick={() => onToggleSave(comic.id)}
-        aria-label={saved ? `Bỏ lưu ${comic.title}` : `Lưu ${comic.title}`}
-        aria-pressed={saved}
-      >
-        <Icon name="bookmark" size={17} />
-      </button>
       <div className="comic-card__details">
-        <span className="eyebrow">{comic.genre}</span>
+        <button
+          className={`bookmark-button${saved ? ' is-saved' : ''}`}
+          type="button"
+          onClick={() => onToggleSave(comic.id)}
+          aria-label={saved ? `Bỏ lưu ${comic.title}` : `Lưu ${comic.title}`}
+          aria-pressed={saved}
+        >
+          <Icon name="bookmark" size={17} />
+        </button>
+        <div className="comic-card__meta">
+          <span className="eyebrow">{comic.genre}</span>
+          {comic.badge && <span className="comic-card__badge">{comic.badge}</span>}
+        </div>
         <h3><a href="#truyen-moi">{comic.title}</a></h3>
         <p>{comic.author} <span aria-hidden="true">·</span> {comic.chapter}</p>
+        <span className="comic-card__rating">★ {comic.rating}</span>
       </div>
     </article>
   )
@@ -283,14 +299,14 @@ function App() {
                 <span className="ranking-period">Tuần này⌄</span>
               </div>
               <ol className="ranking-list">
-                {rankings.map((comic, index) => (
-                  <li className="ranking-item" key={comic.title}>
+                {rankings.map(({ comic, score }, index) => (
+                  <li className="ranking-item" key={comic.id}>
                     <span className={`ranking-number${index === 0 ? ' is-first' : ''}`}>0{index + 1}</span>
-                    <CoverArt art={comic.art} className="ranking-item__cover" />
+                    <CoverArt art={comic.art} cover={comic.cover} className="ranking-item__cover" />
                     <div className="ranking-item__info">
                       <h3><a href="#truyen-moi">{comic.title}</a></h3>
                       <p>{comic.author}</p>
-                      <span>♥ {comic.score} lượt đọc</span>
+                      <span>♥ {score} lượt đọc</span>
                     </div>
                   </li>
                 ))}
